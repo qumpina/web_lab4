@@ -78,7 +78,7 @@ function validateData($data) {
     
     // 5. Пол - только допустимые значения
     $gender = $data['gender'] ?? '';
-    $valid_genders = ['male', 'female', 'other'];
+    $valid_genders = ['male', 'female'];
     if (empty($gender)) {
         $errors['gender'] = "Выберите пол";
     } elseif (!in_array($gender, $valid_genders)) {
@@ -345,14 +345,6 @@ unset($_SESSION['success']);
                            value="female"
                            <?php echo (isset($form_data['gender']) && $form_data['gender'] === 'female') ? 'checked' : ''; ?>>
                     <label for="female">Женский</label>
-                </div>
-                <div>
-                    <input type="radio" 
-                           id="other" 
-                           name="gender" 
-                           value="other"
-                           <?php echo (isset($form_data['gender']) && $form_data['gender'] === 'other') ? 'checked' : ''; ?>>
-                    <label for="other">Другой</label>
                 </div>
             </div>
             <div class="field-hint">Выберите один из вариантов</div>
